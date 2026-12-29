@@ -79,7 +79,7 @@ export async function openPage(browser, url, { viewport = 'wide', theme = null }
       { name: 'prefers-reduced-motion', value: 'reduce' },
     ]);
     await page.evaluateOnNewDocument((t) => {
-      try { localStorage.setItem('cse-theme', t); } catch { /* file:// or blocked */ }
+      try { localStorage.setItem('lore-theme', t); } catch { /* file:// or blocked */ }
       const root = document.documentElement;
       const apply = () => {
         root.setAttribute('data-theme', t);

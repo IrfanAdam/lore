@@ -36,7 +36,7 @@ The block total is the numbered comment headings in `components.css`:
 ## index.html — wiki
 
 - **Themes.** Light and dark are one attribute set before first paint by the
-  inline script at `index.html:8`, reading `localStorage['cse-theme']` and
+  inline script at `index.html:8`, reading `localStorage['lore-theme']` and
   falling back to `prefers-color-scheme`. `<html data-ds-manual>` (`:2`) says the
   page drives its own scheme; the dark `:root` override at `:11` re-points the
   local aliases at `color.wiki.dark.*`.

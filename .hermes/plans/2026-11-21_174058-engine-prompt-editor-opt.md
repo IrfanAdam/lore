@@ -6,7 +6,7 @@
 
 **Architecture:** Keep single-file `engine.html` as source of truth. Refactor `promptModal` (.box) from 3 columns (nav | mid | json-right) to 2 columns (nav + edit) with staggered slide-in. Move canonical JSON rendering from `pm-right` into drawer `#promptPrev` (under image), drive click-through from JSON tokens → editor tabs/fields. Rename back→close and give `dim` inputs hover affordance.
 
-**Tech Stack:** Single-file HTML/CSS/JS (`engine.html`), vanilla DOM, CSS transitions (transform/opacity), localStorage (`cse-engine-v4`). No build step.
+**Tech Stack:** Single-file HTML/CSS/JS (`engine.html`), vanilla DOM, CSS transitions (transform/opacity), localStorage (`lore-engine-v4`). No build step.
 
 ---
 
@@ -224,7 +224,7 @@
 
 **Steps:**
 1. Grep for leftover IDs: `genPrompt`, `pmJson`, `pmCopyFloat`, `pm-right` → remove handlers/refs or guard null checks.
-2. Confirm `Store.key = 'cse-engine-v4'` still migrates v2/v3; `TOMBSTONES` still feed `allAnchors()`.
+2. Confirm `Store.key = 'lore-engine-v4'` still migrates v2/v3; `TOMBSTONES` still feed `allAnchors()`.
 3. Run: `git status` clean except `engine.html`; open `index.html` unaffected. Visual pass: cards, scenes lanes, drawer image, prompt under image, editor 2-pane staggered, close, copy, undo, reload persistence.
 
 **Verify:**

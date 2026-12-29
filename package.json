@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "camera-shots",
+  "name": "lore",
   "description": "Static board/pitch pages. `npm run relay` serves the repo plus the same-origin OpenCode image relay (scripts/relay.mjs); `npm run ds:workbench` adds the local token workbench.",
   "scripts": {
     "relay": "node scripts/relay.mjs",

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-ds-theme="pitch" data-ds-shell="pitch"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><!-- lint-allow: meta theme-color cannot resolve custom properties; value mirrors --color-pitch-bg (#0A0A0B) --><title>Prompt Engine — Camera Shots</title>
+<!doctype html><html lang="en" data-ds-theme="pitch" data-ds-shell="pitch"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><!-- lint-allow: meta theme-color cannot resolve custom properties; value mirrors --color-pitch-bg (#0A0A0B) --><title>Prompt Engine — Lore</title>
 <link rel="stylesheet" href="design-system/tokens.css">
 <link rel="stylesheet" href="design-system/base.css">
 <link rel="stylesheet" href="design-system/components.css">
@@ -543,20 +543,20 @@ let hoverNode=null,hoverPort=null,hoverScene=null,mouse={x:0,y:0},pending=null,s
 const PORTS=['t','r','b','l'];
 /* ---- storage (v2; migrates v1 click-links) ---- */
 const Store={
- key:'cse-engine-v4',
+ key:'lore-engine',
  save(s){try{localStorage.setItem(this.key,JSON.stringify(s))}catch(e){flashHint('could not save locally (storage full?)')}},
- load(){try{const r=localStorage.getItem(this.key);if(r)return{ver:4,s:JSON.parse(r)};const q=localStorage.getItem('cse-engine-v3');if(q)return{ver:3,s:JSON.parse(q)};const o=localStorage.getItem('cse-engine-v2');return o?{ver:2,s:JSON.parse(o)}:null}catch(e){return null}},
- clear(){try{localStorage.removeItem(this.key);localStorage.removeItem('cse-engine-v3');localStorage.removeItem('cse-engine-v2');localStorage.removeItem('cse-engine-v1')}catch(e){}}
+ load(){try{const r=localStorage.getItem(this.key);if(r)return{ver:4,s:JSON.parse(r)};const _l=localStorage.getItem('cse-engine-v4');if(_l)return{ver:4,s:JSON.parse(_l)};const q=localStorage.getItem('cse-engine-v3');if(q)return{ver:3,s:JSON.parse(q)};const o=localStorage.getItem('cse-engine-v2');return o?{ver:2,s:JSON.parse(o)}:null}catch(e){return null}},
+ clear(){try{localStorage.removeItem(this.key);localStorage.removeItem('cse-engine-v4');localStorage.removeItem('cse-engine-v3');localStorage.removeItem('cse-engine-v2');localStorage.removeItem('cse-engine-v1')}catch(e){}}
 };
 /* ---- remote image store (backend-pluggable; Supabase default, local fallback) ----
    Backends (pick at most one; R2 wins when set):
-   - R2 via Worker: set localStorage['cse-remote-endpoint'] to the Worker URL
-     and optionally localStorage['cse-remote-token'] for Bearer auth when the
+   - R2 via Worker: set localStorage['lore-remote-endpoint'] to the Worker URL
+     and optionally localStorage['lore-remote-token'] for Bearer auth when the
      Worker has the UPLOAD_TOKEN secret.
    - Supabase Storage (built-in default): bucket `shots` on
      https://gyksaplsiiupvdbjhkte.supabase.co with the publishable key below
      (publishable keys ship in client code by design — never commit a
-     service_role key). Override per-browser via localStorage['cse-backend']
+     service_role key). Override per-browser via localStorage['lore-backend']
      JSON like {"url":"https://<ref>.supabase.co","anonKey":"<anon>",
      "bucket":"shots"}.
    If the bucket does not exist yet (anon keys cannot create buckets), create
@@ -591,14 +591,14 @@ const Store={
      create policy "anon update boards" on public.boards for update using (true) with check (true);
    Until that SQL is run, fetch to the real URL 404s — that is expected. */
 const REMOTE_ENDPOINT_DEFAULT='';
-/* Built-in Supabase default. Override per-browser via localStorage['cse-backend']. */
+/* Built-in Supabase default. Override per-browser via localStorage['lore-backend']. */
 const SUPABASE_DEFAULTS={url:'https://gyksaplsiiupvdbjhkte.supabase.co',anonKey:'sb_publishable_FDNwZSLsig9q2YuP-fUDow_oYU0IkKx',bucket:'shots'};
 function dataURLtoBlob(u){const m=/^data:([^;,]+)?(;base64)?,(.*)$/.exec(u||'');if(!m)throw new Error('bad data url');const mime=m[1]||'image/jpeg';const raw=m[2]?atob(m[3]):unescape(m[3]);const a=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)a[i]=raw.charCodeAt(i);return new Blob([a],{type:mime})}
 const Remote={
  endpoint:'',token:'',
  sb:{url:'',anonKey:'',bucket:'shots'},
- init(){try{this.endpoint=localStorage.getItem('cse-remote-endpoint')||REMOTE_ENDPOINT_DEFAULT;this.token=localStorage.getItem('cse-remote-token')||''}catch(e){};
-  let cfg=null;try{cfg=JSON.parse(localStorage.getItem('cse-backend')||'null')}catch(e){cfg=null}
+ init(){try{this.endpoint=(localStorage.getItem('lore-remote-endpoint')??localStorage.getItem('cse-remote-endpoint'))||REMOTE_ENDPOINT_DEFAULT;this.token=(localStorage.getItem('lore-remote-token')??localStorage.getItem('cse-remote-token'))||''}catch(e){};
+  let cfg=null;try{cfg=JSON.parse((localStorage.getItem('lore-backend')??localStorage.getItem('cse-backend'))||'null')}catch(e){cfg=null}
   if(cfg&&cfg.url)this.sb={url:String(cfg.url).replace(/\/$/,''),anonKey:cfg.anonKey||cfg.anon||cfg.key||'',bucket:cfg.bucket||'shots'};
   else this.sb={url:SUPABASE_DEFAULTS.url,anonKey:SUPABASE_DEFAULTS.anonKey,bucket:SUPABASE_DEFAULTS.bucket};},
  get enabled(){return!!(this.endpoint||(this.sb.url&&this.sb.anonKey))},
@@ -645,7 +645,7 @@ const Remote={
  }
 };
 Remote.init();
-try{window.CSE_REMOTE=Remote}catch(e){}
+try{window.LORE_REMOTE=Remote}catch(e){}
 /* Best-effort remote backup for a freshly attached dataURL image. Keeps the local
    dataURL (offline fallback) until the remote URL is confirmed, then swaps it
    in and persists. All per-card menu / drawer flows are unchanged. */
@@ -686,7 +686,7 @@ const BoardSync={
  async boot(){const d=await this.load();if(!d)return;
   try{Store.save(d);restore();draw()}catch(e){}try{fitBoardOnce()}catch(e){}}
 };
-try{window.CSE_BOARDSYNC=BoardSync}catch(e){}
+try{window.LORE_BOARDSYNC=BoardSync}catch(e){}
 function flashHint(t){hintEl.textContent=t;clearTimeout(flashHint._t);flashHint._t=setTimeout(()=>hintEl.textContent=HINT_DEFAULT,2200)}
 let toastT=null;
 /* one node, one live region: DS.toast owns role=status / aria-live and pauses
@@ -1265,9 +1265,9 @@ document.getElementById('projClose').onclick=()=>closeProjectModal();
 document.getElementById('copyPrompt').onclick=()=>{if(!drawerSub){flashHint('open a card first');return}const p=buildPrompt(drawerSub);if(buildPromptJSON(drawerSub)==null){flashHint(p);return}copyText(p,'prompt copied')};
 /* ---- Image generation: multi-key wallet (Google, OpenRouter, OpenCode — all
    direct from this page) ----
-   Keys live in localStorage['cse-img-keys'] only, as [{kid,label,provider,key}],
-   and never enter the board payload. The model cache ['cse-img-models'] holds
-   {kid,provider,id,label}; the enabled list ['cse-img-enabled'] holds entry uids
+   Keys live in localStorage['lore-img-keys'] only, as [{kid,label,provider,key}],
+   and never enter the board payload. The model cache ['lore-img-models'] holds
+   {kid,provider,id,label}; the enabled list ['lore-img-enabled'] holds entry uids
    'kid:id'. Detection tries Google, then OpenRouter, then OpenCode; first 200 wins.
    Google generates direct with x-goog-api-key (ACAO:*). OpenRouter generates
    direct POST /api/v1/chat/completions (keyless GET 200 + ACAO:*, preflight 204
@@ -1283,39 +1283,41 @@ document.getElementById('copyPrompt').onclick=()=>{if(!drawerSub){flashHint('ope
    upstream route per model family — openai/xai images/generations, google
    :generateContent, else chat/completions — all verified live; every shape
    parses with the existing extractors.) */
-const GEN_WALLET_LS='cse-img-keys',GEN_MODEL_LS='cse-img-model',GEN_ENABLED_LS='cse-img-enabled',GEN_MODELS_LS='cse-img-models';
+const GEN_WALLET_LS='lore-img-keys',GEN_MODEL_LS='lore-img-model',GEN_ENABLED_LS='lore-img-enabled',GEN_MODELS_LS='lore-img-models';
+const GEN_WALLET_LS_LEGACY='cse-img-keys',GEN_MODEL_LS_LEGACY='cse-img-model',GEN_ENABLED_LS_LEGACY='cse-img-enabled',GEN_MODELS_LS_LEGACY='cse-img-models';
 /* Legacy single-key slots: read once to migrate into the wallet, never written. */
-const GEN_KEY_LS='cse-gemini-key',GEN_PROV_LS='cse-img-provider';
+const GEN_KEY_LS='lore-gemini-key',GEN_PROV_LS='lore-img-provider';
+const GEN_KEY_LS_LEGACY='cse-gemini-key',GEN_PROV_LS_LEGACY='cse-img-provider',GEN_GEMINI_MODELS_LEGACY='cse-gemini-models';
 /* Image-model cache = the image models each wallet key can use, as
    {kid,provider,id,label}. Written only by a successful verify; keys are never
    in the cache. No cache = no models offered. Enabled list = user-chosen subset
    of entry uids (never chosen = all on). */
 function genUid(o){return String(o.kid)+':'+String(o.id)}
 function genParseUid(uid){const s=String(uid||'');const i=s.indexOf(':');return i<0?{kid:'',id:s}:{kid:s.slice(0,i),id:s.slice(i+1)}}
-function genWallet(){try{const j=JSON.parse(localStorage.getItem(GEN_WALLET_LS));if(Array.isArray(j))return j.filter(o=>o&&o.kid&&o.key).map(o=>({kid:String(o.kid),label:String(o.label||o.kid),provider:o.provider==='opencode'?'opencode':(o.provider==='openrouter'?'openrouter':'google'),key:String(o.key)}))}catch(e){}return[]}
+function genWallet(){try{const j=JSON.parse(localStorage.getItem(GEN_WALLET_LS)??localStorage.getItem(GEN_WALLET_LS_LEGACY));if(Array.isArray(j))return j.filter(o=>o&&o.kid&&o.key).map(o=>({kid:String(o.kid),label:String(o.label||o.kid),provider:o.provider==='opencode'?'opencode':(o.provider==='openrouter'?'openrouter':'google'),key:String(o.key)}))}catch(e){}return[]}
 function genSetWallet(w){try{localStorage.setItem(GEN_WALLET_LS,JSON.stringify(w||[]))}catch(e){}}
 function genKeyById(kid){return genWallet().find(k=>k.kid===String(kid))||null}
 function genKeyLabel(kid){const k=genKeyById(kid);return k?k.label:String(kid||'')}
 function genNextKid(){const w=genWallet();let n=1;while(w.some(k=>k.kid==='k'+n))n++;return'k'+n}
 function genNextLabel(){const w=genWallet();let n=w.length+1;while(w.some(k=>k.label==='Key '+n))n++;return'Key '+n}
 /* One-time migration: the old single key+provider becomes 'Key 1'; old slots cleared. */
-function genMigrate(){try{const w=JSON.parse(localStorage.getItem(GEN_WALLET_LS));if(Array.isArray(w)&&w.length)return}catch(e){}
- try{const old=(localStorage.getItem(GEN_KEY_LS)||'').trim();if(!old)return;
-  const op=localStorage.getItem(GEN_PROV_LS)==='opencode'?'opencode':'google';
+function genMigrate(){try{const w=JSON.parse(localStorage.getItem(GEN_WALLET_LS)??localStorage.getItem(GEN_WALLET_LS_LEGACY));if(Array.isArray(w)&&w.length)return}catch(e){}
+ try{const old=(localStorage.getItem(GEN_KEY_LS_LEGACY)||'').trim();if(!old)return;
+  const op=localStorage.getItem(GEN_PROV_LS_LEGACY)==='opencode'?'opencode':'google';
   localStorage.setItem(GEN_WALLET_LS,JSON.stringify([{kid:'k1',label:'Key 1',provider:op,key:old}]))}catch(e){}
- try{localStorage.removeItem(GEN_KEY_LS);localStorage.removeItem(GEN_PROV_LS);localStorage.removeItem('cse-gemini-models')}catch(e){}}
+ try{localStorage.removeItem(GEN_KEY_LS);localStorage.removeItem(GEN_PROV_LS);localStorage.removeItem(GEN_KEY_LS_LEGACY);localStorage.removeItem(GEN_PROV_LS_LEGACY);localStorage.removeItem(GEN_GEMINI_MODELS_LEGACY);localStorage.removeItem('lore-gemini-models')}catch(e){}}
 function genProvName(p){return p==='opencode'?'OpenCode':(p==='openrouter'?'OpenRouter':'Google')}
 function genNormModel(o){return{kid:String(o.kid||''),provider:o.provider==='opencode'?'opencode':(o.provider==='openrouter'?'openrouter':'google'),id:String(o.id),label:String(o.label||o.id)}}
-function genGetCache(){try{const j=JSON.parse(localStorage.getItem(GEN_MODELS_LS));if(!Array.isArray(j))return null;return j.filter(o=>o&&o.id&&o.kid).map(genNormModel)}catch(e){return null}}
+function genGetCache(){try{const j=JSON.parse(localStorage.getItem(GEN_MODELS_LS)??localStorage.getItem(GEN_MODELS_LS_LEGACY));if(!Array.isArray(j))return null;return j.filter(o=>o&&o.id&&o.kid).map(genNormModel)}catch(e){return null}}
 function genSetCache(list){try{localStorage.setItem(GEN_MODELS_LS,JSON.stringify((list||[]).map(genNormModel)))}catch(e){}}
-function genClearAll(){try{localStorage.removeItem(GEN_WALLET_LS);localStorage.removeItem(GEN_MODELS_LS);localStorage.removeItem(GEN_ENABLED_LS);localStorage.removeItem(GEN_MODEL_LS);localStorage.removeItem(GEN_KEY_LS);localStorage.removeItem(GEN_PROV_LS);localStorage.removeItem('cse-gemini-models')}catch(e){}}
-function genGetEnabled(){try{const j=JSON.parse(localStorage.getItem(GEN_ENABLED_LS));if(Array.isArray(j))return j.map(x=>String(x))}catch(e){}return null}
+function genClearAll(){try{localStorage.removeItem(GEN_WALLET_LS);localStorage.removeItem(GEN_MODELS_LS);localStorage.removeItem(GEN_ENABLED_LS);localStorage.removeItem(GEN_MODEL_LS);localStorage.removeItem(GEN_KEY_LS);localStorage.removeItem(GEN_PROV_LS);localStorage.removeItem(GEN_WALLET_LS_LEGACY);localStorage.removeItem(GEN_MODELS_LS_LEGACY);localStorage.removeItem(GEN_ENABLED_LS_LEGACY);localStorage.removeItem(GEN_MODEL_LS_LEGACY);localStorage.removeItem(GEN_KEY_LS_LEGACY);localStorage.removeItem(GEN_PROV_LS_LEGACY);localStorage.removeItem(GEN_GEMINI_MODELS_LEGACY);localStorage.removeItem('lore-gemini-models')}catch(e){}}
+function genGetEnabled(){try{const j=JSON.parse(localStorage.getItem(GEN_ENABLED_LS)??localStorage.getItem(GEN_ENABLED_LS_LEGACY));if(Array.isArray(j))return j.map(x=>String(x))}catch(e){}return null}
 function genSetEnabled(ids){try{localStorage.setItem(GEN_ENABLED_LS,JSON.stringify((ids||[]).map(x=>String(x))))}catch(e){}}
 function genAllModels(){return genGetCache()||[]}
 /* Drawer shows enabled models only: never chosen = all on; chosen-empty = none.
    Bare old ids still match by suffix for backward compat. */
 function genVisModels(){const all=genAllModels();const en=genGetEnabled();if(!en)return all;const s=new Set(en);return all.filter(o=>s.has(genUid(o))||s.has(o.id))}
-function genRefreshDrawer(){const sel=document.getElementById('genModelSel');const cur=sel?sel.value:'';genFillModels(cur||(()=>{try{return localStorage.getItem(GEN_MODEL_LS)||''}catch(e){return''}})())}
+function genRefreshDrawer(){const sel=document.getElementById('genModelSel');const cur=sel?sel.value:'';genFillModels(cur||(()=>{try{return (localStorage.getItem(GEN_MODEL_LS)??localStorage.getItem(GEN_MODEL_LS_LEGACY))||''}catch(e){return''}})())}
 function genFillModels(saved){const sel=document.getElementById('genModelSel');if(!sel)return[];
  const cache=genGetCache();const vis=genVisModels();sel.innerHTML='';
  let msg='';
@@ -1603,7 +1605,7 @@ function genRemoveKey(kid){const entry=genKeyById(kid);
  genSetWallet(genWallet().filter(x=>x.kid!==kid));
  genSetCache((genGetCache()||[]).filter(o=>o.kid!==kid));
  genPruneEnabled();
- try{const cur=localStorage.getItem(GEN_MODEL_LS)||'';if(cur&&genParseUid(cur).kid===kid)localStorage.removeItem(GEN_MODEL_LS)}catch(e){}
+ try{const cur=(localStorage.getItem(GEN_MODEL_LS)??localStorage.getItem(GEN_MODEL_LS_LEGACY))||'';if(cur&&genParseUid(cur).kid===kid){localStorage.removeItem(GEN_MODEL_LS);localStorage.removeItem(GEN_MODEL_LS_LEGACY)}}catch(e){}
  setSt_genStatus();genFillModels();genRenderProjModels();try{genRefreshDrawer()}catch(e){}
  flashHint((entry?entry.label:'key')+' removed')}
 function setSt_genStatus(){try{const st=document.getElementById('genStatus');if(st)st.textContent=genStatusText()}catch(e){}}
@@ -1632,7 +1634,7 @@ function genRenderProjModels(){const host=document.getElementById('genModels');i
    const sp=document.createElement('span');sp.textContent=String(m.label||m.id);sp.title=uid;row.appendChild(sp);
    host.appendChild(row)}}}
 (function genInit(){try{genMigrate();
- const saved=(()=>{try{return localStorage.getItem(GEN_MODEL_LS)||''}catch(e){return''}})();
+ const saved=(()=>{try{return (localStorage.getItem(GEN_MODEL_LS)??localStorage.getItem(GEN_MODEL_LS_LEGACY))||''}catch(e){return''}})();
  genFillModels(saved);genBindProj();genRenderProjModels();
  const sel=document.getElementById('genModelSel');if(sel)sel.onchange=()=>{try{localStorage.setItem(GEN_MODEL_LS,sel.value)}catch(e){}};
  const g=document.getElementById('genGenBtn');if(g)g.onclick=()=>genGenerate();

@@ -344,7 +344,7 @@ html{scroll-behavior:auto}
 <header>
 <div class="ds-shell">
 <div class="ds-stick__title">
-<a class="ds-stick__brand" href="#story" onclick="switchTab('story');return false;">Camera Shots</a>
+<a class="ds-stick__brand" href="#story" onclick="switchTab('story');return false;">Lore</a>
 <div class="ds-stick__tools">
 <span class="hdricons no-print">
 <button class="hicon" id="h-exp" type="button" title="Download .md of this tab" aria-label="Download active tab markdown"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
@@ -630,8 +630,8 @@ html{scroll-behavior:auto}
 <section id="d2-purpose">
 <p class="k">Purpose</p>
 <h2>The operating layer for the visual twin.</h2>
-<p class="lede">Camera Shots is the enabling layer that gives an organisation or a person a shared, structured source of truth for the visual part of their digital twin. It does not replace the twin. It supplies the shared visual language the twin is built from, so that the story an org or a life tells about itself stays coherent, traceable, and owned by the people it belongs to.</p>
-<p class="body">An organisation's story is scattered across decks, docs, chats, footage, and memory. Camera Shots brings the visual part of that story into one shared context: what has been shown, why it was shown, how it should look, and what has been kept or retired.</p>
+<p class="lede">Lore is the enabling layer that gives an organisation or a person a shared, structured source of truth for the visual part of their digital twin. It does not replace the twin. It supplies the shared visual language the twin is built from, so that the story an org or a life tells about itself stays coherent, traceable, and owned by the people it belongs to.</p>
+<p class="body">An organisation's story is scattered across decks, docs, chats, footage, and memory. Lore brings the visual part of that story into one shared context: what has been shown, why it was shown, how it should look, and what has been kept or retired.</p>
 </section>
 <section id="d2-principles">
 <p class="k">Principles</p>
@@ -657,7 +657,7 @@ html{scroll-behavior:auto}
 <p class="k">Narrative and posterity</p>
 <h2>Who owns the story, and what is kept.</h2>
 <ul class="tight">
-<li><b>The team owns the narrative.</b> Camera Shots records and structures it. It does not decide it.</li>
+<li><b>The team owns the narrative.</b> Lore records and structures it. It does not decide it.</li>
 <li><b>Decisions are explicit.</b> Each entry can be kept, revised, or retired, with a reason, so the record shows how the story changed.</li>
 <li><b>Posterity is a choice.</b> What gets left for the future is curated on purpose, not left to whatever happened to be saved.</li>
 <li><b>A person's story works the same way.</b> The same layer can hold a single life's visual record, owned by that person.</li>
@@ -700,7 +700,7 @@ html{scroll-behavior:auto}
 <div class="tbl"><table>
 <thead><tr><th>Decision</th><th>Context</th><th>Consequence</th></tr></thead>
 <tbody>
-<tr><td>Enabler, not twin</td><td>The visual twin needs a shared layer that other products build on, not a standalone tool.</td><td>Camera Shots owns the visual vocabulary and continuity. Stories and applications sit on top of it.</td></tr>
+<tr><td>Enabler, not twin</td><td>The visual twin needs a shared layer that other products build on, not a standalone tool.</td><td>Lore owns the visual vocabulary and continuity. Stories and applications sit on top of it.</td></tr>
 <tr><td>Narrative owned by people</td><td>An org's or a person's story must be decided by them, not by the tool.</td><td>The layer records and structures decisions. It does not generate or edit the story on its own.</td></tr>
 <tr><td>Model-agnostic tokens</td><td>Single-model dependence is rented ground.</td><td>Plain-text tokens outlive any model or vendor and can be reused by any product on the layer.</td></tr>
 <tr><td>localStorage-only state (current)</td><td>No accounts or backend yet; records must persist without ops.</td><td>Zero server cost and zero breach surface today. Superseded once shared identity and sync exist.</td></tr>
@@ -830,7 +830,7 @@ html{scroll-behavior:auto}
 </div>
 </div><!-- /panels -->
 
-<footer>Camera Shots — intent before pixels: a wiki and a prompt engine for deliberate AI cinema. by irfan · <a href="index.html">wiki</a> · <a href="engine.html">engine</a> · <a href="design-system/index.html">design system</a></footer>
+<footer>Lore — intent before pixels: a wiki and a prompt engine for deliberate AI cinema. by irfan · <a href="index.html">wiki</a> · <a href="engine.html">engine</a> · <a href="design-system/index.html">design system</a></footer>
 </div><!-- /w -->
 </div><!-- /col -->
 </div><!-- /shell -->
@@ -1305,7 +1305,7 @@ function fundDrawerToMarkdown(){
   var be=fundBreakeven(sc),rowsData=fundSeries(sc);
   var endMRR=rowsData[17].r,usedEnd=rowsData[17].used,leftEnd=rowsData[17].left;
   var pct=Math.round(usedEnd/FUND.RAISE*100);
-  var L=["# Camera Shots — Funding scenarios ("+sc.label+")","","_Exported "+date+" · DRAFT illustrative defaults — scenario model, not a forecast._","","## Assumptions",(ASSUMPS[sc.label]||""),"",
+  var L=["# Lore — Funding scenarios ("+sc.label+")","","_Exported "+date+" · DRAFT illustrative defaults — scenario model, not a forecast._","","## Assumptions",(ASSUMPS[sc.label]||""),"",
     "Constants: B0="+FUND.B0+", START="+FUND.START+", RAISE="+FUND.RAISE+", HC_NON="+FUND.HC_NON+", HC_COST="+FUND.HC_COST+"; growth="+(sc.g*100).toFixed(1)+"%, monthly burn step="+sc.bs+". Two buckets: the operating pool only drains (funding left never refills); post-breakeven surplus is ring-fenced as profit, never ploughed back. Headcount is an overlay from the same burn ramp.","","## Callouts","- Breakeven: "+(be?("M"+be):"beyond M18")+" (first month MRR \u2265 burn)",
     "- MRR at F18: "+inr(endMRR)+" ("+usd(endMRR)+")",
     "- Funding consumed: "+pct+"% of raise ("+inr(usedEnd)+" of "+inr(FUND.RAISE)+")",
@@ -1315,12 +1315,12 @@ function fundDrawerToMarkdown(){
   L.push("","_Scenario model — illustrative defaults, not a forecast. Post-breakeven surplus is ring-fenced as profit, not spent. Plan, not promise._","");
   return L.join("\n");
 }
-function exportFundDrawerMD(){var date=new Date().toISOString().slice(0,10);downloadText("camera-shots-fund-"+fundSc+"-"+date+".md",fundDrawerToMarkdown());expStat("Downloaded fund-"+fundSc+" scenario .md")}
+function exportFundDrawerMD(){var date=new Date().toISOString().slice(0,10);downloadText("lore-fund-"+fundSc+"-"+date+".md",fundDrawerToMarkdown());expStat("Downloaded fund-"+fundSc+" scenario .md")}
 function exportPlanDrawerMD(){
   var date=new Date().toISOString().slice(0,10);
   var rows=[].slice.call(document.querySelectorAll("#plan-weeks .wrow")).map(function(w){return "- "+rich(w)});
-  var md=["# Camera Shots — 8-week plan","","_Exported "+date+" · DRAFT — plan, not promise._",""].concat(rows).join("\n")+"\n";
-  downloadText("camera-shots-plan-"+date+".md",md);expStat("Downloaded 8-week plan .md");
+  var md=["# Lore — 8-week plan","","_Exported "+date+" · DRAFT — plan, not promise._",""].concat(rows).join("\n")+"\n";
+  downloadText("lore-plan-"+date+".md",md);expStat("Downloaded 8-week plan .md");
 }
 var fundMdBtn=document.getElementById("fund-md");if(fundMdBtn)fundMdBtn.addEventListener("click",exportFundDrawerMD);
 var planMdBtn=document.getElementById("plan-md");if(planMdBtn)planMdBtn.addEventListener("click",exportPlanDrawerMD);
@@ -1382,7 +1382,7 @@ function panelMarkdown(name){
   var p=panels[name];if(!p)return "";
   var date=new Date().toISOString().slice(0,10);
   var drafts=[].slice.call(p.querySelectorAll("span.draft")).map(function(d){return d.textContent.trim()}).filter(function(v,i,a){return v&&a.indexOf(v)===i});
-  var L=["# Camera Shots — "+(DOC_TITLES[name]||name),"","_Exported "+date+" · Camera Shots pitch · tab `"+name+"` (this tab only)_",""];
+  var L=["# Lore — "+(DOC_TITLES[name]||name),"","_Exported "+date+" · Lore pitch · tab `"+name+"` (this tab only)_",""];
   if(drafts.length)L.push("> DRAFT — this tab carries draft badges ("+drafts.join(" · ")+"). Figures in [BRACKETS] are placeholders being finalised.","");
   [].slice.call(p.querySelectorAll("article > section")).forEach(function(sec){
     var els=sec.querySelectorAll(".draft,.k,.eyebrow,h1,h2,.lede,.sub,p.meta,p.body,.ctarow,.draft-note,.card,.step,.quote,ul.tight,.metric,.tbl,.alloc");
@@ -1456,10 +1456,10 @@ function downloadMd(){
   var blob=new Blob([panelMarkdown(name)],{type:"text/markdown;charset=utf-8"});
   var url=URL.createObjectURL(blob);
   var a=document.createElement("a");
-  a.href=url;a.download="camera-shots-"+name+"-"+date+".md";
+  a.href=url;a.download="lore-"+name+"-"+date+".md";
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url)},1000);
-  expStat("Downloaded camera-shots-"+name+"-"+date+".md");
+  expStat("Downloaded lore-"+name+"-"+date+".md");
 }
 function copyMd(){
   var name=document.body.dataset.printDoc||"story";
